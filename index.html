@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mamaearth Ultimate Executive Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;}
+body{
+background: radial-gradient(circle at top,#0f2027,#203a43,#2c5364);
+color:white;
+}
+header{
+text-align:center;
+padding:30px 10px;
+}
+header h1{
+font-size:42px;
+letter-spacing:1px;
+background:linear-gradient(90deg,#00f5d4,#ffd166);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+header p{opacity:.85;margin-top:8px}
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:22px;
+padding:30px;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(16px);
+border-radius:20px;
+padding:22px;
+box-shadow:0 10px 35px rgba(0,0,0,0.5);
+transition:.35s;
+}
+.card:hover{transform:translateY(-8px) scale(1.02);}
+
+.card h2{
+font-size:20px;
+margin-bottom:12px;
+color:#00f5d4;
+}
+
+.kpi{
+font-size:34px;
+font-weight:700;
+color:#ffd166;
+margin:6px 0;
+}
+
+.small{opacity:.8;font-size:14px}
+
+footer{
+text-align:center;
+padding:25px;
+opacity:.7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🚀 Mamaearth AI Marketing Intelligence Dashboard</h1>
+<p>Acquisition vs Retention → Sustainable Growth Strategy</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Overall Model Performance</h2>
+<div class="kpi">R² 54.1%</div>
+<p class="small">Model highly significant (p &lt; 0.001)</p>
+<p class="small">Explains majority of sustainable growth variance</p>
+</div>
+
+<div class="card">
+<h2>Retention Impact</h2>
+<div class="kpi">β 0.723</div>
+<p class="small">Strongest driver of long‑term growth</p>
+</div>
+
+<div class="card">
+<h2>Acquisition Impact</h2>
+<div class="kpi">β 0.172</div>
+<p class="small">Supports growth but weaker than retention</p>
+</div>
+
+<div class="card">
+<h2>Model Significance</h2>
+<div class="kpi">F 86.67</div>
+<p class="small">Highly reliable regression model</p>
+</div>
+
+<div class="card">
+<h2>Product Satisfaction</h2>
+<div class="kpi">β 0.546</div>
+<p class="small">Top predictor of repeat purchase</p>
+</div>
+
+<div class="card">
+<h2>Brand Trust</h2>
+<div class="kpi">β 0.355</div>
+<p class="small">Significant retention driver</p>
+</div>
+
+<div class="card">
+<h2>Customer Engagement</h2>
+<div class="kpi">β 0.343</div>
+<p class="small">Loyalty programs increase retention</p>
+</div>
+
+<div class="card">
+<h2>Loyalty Correlation</h2>
+<div class="kpi">r 0.715</div>
+<p class="small">Repurchase strongly linked with loyalty</p>
+</div>
+
+<div class="card">
+<h2>Strategic Decision</h2>
+<div class="kpi">Retention‑Led</div>
+<p class="small">Shift focus from acquisition to retention</p>
+</div>
+
+<div class="card">
+<h2>Retention vs Acquisition Impact</h2>
+<canvas id="impactChart"></canvas>
+</div>
+
+<div class="card">
+<h2>Drivers of Repurchase</h2>
+<canvas id="driverChart"></canvas>
+</div>
+
+<div class="card">
+<h2>Loyalty Correlation Trend</h2>
+<canvas id="corrChart"></canvas>
+</div>
+
+<div class="card">
+<h2>Recommended Budget Allocation</h2>
+<canvas id="budgetChart"></canvas>
+</div>
+
+</div>
+
+<footer>
+AI Powered Marketing Analytics | MBA Research Project
+</footer>
+
+<script>
+new Chart(document.getElementById('impactChart'), {
+type:'bar',
+data:{
+labels:['Retention','Acquisition'],
+datasets:[{label:'Impact on Growth',data:[0.723,0.172]}]
+}
+});
+
+new Chart(document.getElementById('driverChart'), {
+type:'bar',
+data:{
+labels:['Product Satisfaction','Brand Trust','Engagement'],
+datasets:[{label:'Impact on Repurchase',data:[0.546,0.355,0.343]}]
+}
+});
+
+new Chart(document.getElementById('corrChart'), {
+type:'line',
+data:{
+labels:['Repurchase Intention','Sustainable Loyalty'],
+datasets:[{label:'Correlation Strength',data:[0.715,0.715],fill:false,tension:0.3}]
+}
+});
+
+new Chart(document.getElementById('budgetChart'), {
+type:'doughnut',
+data:{
+labels:['Retention','Product/Experience','Acquisition'],
+datasets:[{data:[60,25,15]}]
+}
+});
+</script>
+
+</body>
+</html>
